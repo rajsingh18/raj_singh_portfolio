@@ -7,7 +7,6 @@ import csharpCertImage from "./csharp_certificate.jpeg";
 import blockchainCertImage from "./image.png";
 import javaCertImage from "./java_certificate.jpg";
 import aiCertImage from "./ai.png";
-import automationEdgeCert from "./Certificate_Raj_Singh_Automation_Edge_Foundation.png"; // PDF for experience section
 
 // Tech icons (react-icons)
 import { FaJava, FaPython, FaGitAlt, FaPhp } from "react-icons/fa";
@@ -25,6 +24,8 @@ import {
 } from "react-icons/si";
 import { TbStack2 } from "react-icons/tb";
 import { VscTerminalBash } from "react-icons/vsc";
+import { getSkillResourceUrl } from "./skillLinks";
+import { experiences } from "./experiences";
 
 // ========== STYLES (unchanged) ==========
 const styles = `
@@ -156,6 +157,7 @@ const styles = `
     margin-bottom: 2.5rem;
     max-width: 520px;
     line-height: 1.9;
+    text-align: justify;
   }
 
   .rbs-hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -232,19 +234,50 @@ const styles = `
     letter-spacing: 0.04em;
     color: rgba(232,230,224,0.7);
     border-radius: 2px;
-    transition: all 0.2s;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     font-family: 'DM Mono', monospace;
+    text-decoration: none;
   }
 
-  .rbs-skill-pill:hover {
-    border-color: rgba(99,240,180,0.5);
+  a.rbs-skill-pill {
+    cursor: pointer;
+  }
+
+  .rbs-skill-pill:hover,
+  a.rbs-skill-pill:focus-visible {
+    border-color: rgba(99,240,180,0.55);
     color: #63f0b4;
-    background: rgba(99,240,180,0.04);
+    background: rgba(99,240,180,0.06);
+  }
+
+  a.rbs-skill-pill:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 0 14px rgba(99,240,180,0.16);
+  }
+
+  a.rbs-skill-pill:focus-visible {
+    transform: translateY(-2px) scale(1.02);
+    outline: 2px solid #63f0b4;
+    outline-offset: 2px;
+    box-shadow: 0 0 14px rgba(99,240,180,0.2);
+  }
+
+  a.rbs-skill-pill:active {
+    transform: translateY(0) scale(0.99);
   }
 
   .rbs-skill-icon {
     font-size: 18px;
     color: #63f0b4;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .rbs-exp-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
   }
 
   .rbs-exp-card {
@@ -252,10 +285,15 @@ const styles = `
     padding: 2rem;
     border-radius: 4px;
     background: rgba(99,240,180,0.02);
-    transition: border-color 0.2s;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  .rbs-exp-card:hover { border-color: rgba(99,240,180,0.3); }
+  .rbs-exp-card:hover {
+    border-color: rgba(99,240,180,0.35);
+    background: rgba(99,240,180,0.035);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28), 0 0 18px rgba(99,240,180,0.06);
+  }
 
   .rbs-exp-header {
     display: flex;
@@ -263,7 +301,24 @@ const styles = `
     align-items: flex-start;
     margin-bottom: 1rem;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.75rem;
+  }
+
+  .rbs-exp-header-main {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .rbs-exp-company {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    font-weight: 500;
+    color: #63f0b4;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
   }
 
   .rbs-exp-title {
@@ -271,13 +326,23 @@ const styles = `
     font-size: 18px;
     font-weight: 700;
     color: #e8e6e0;
+    margin-top: 6px;
   }
 
-  .rbs-exp-company {
-    font-size: 12px;
-    color: #63f0b4;
-    margin-top: 3px;
-    letter-spacing: 0.06em;
+  .rbs-exp-logo {
+    height: 26px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    border-radius: 4px;
+    border: 1px solid rgba(99,240,180,0.25);
+    background: #050507;
+    flex-shrink: 0;
+  }
+
+  .rbs-exp-logo--light {
+    background: #ffffff;
+    padding: 3px 7px;
   }
 
   .rbs-exp-date {
@@ -299,6 +364,7 @@ const styles = `
     padding: 0.25rem 0;
     padding-left: 1.2rem;
     position: relative;
+    text-align: justify;
   }
 
   .rbs-exp-list li::before {
@@ -380,6 +446,7 @@ const styles = `
     line-height: 1.75;
     margin-bottom: 1rem;
     flex: 1;
+    text-align: justify;
   }
 
   .rbs-project-tags {
@@ -736,6 +803,9 @@ const styles = `
     .rbs-section { padding: 2rem 1rem; }
     .rbs-skills-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
     .rbs-skill-pill { font-size: 10px; padding: 0.4rem 0.6rem; }
+    .rbs-exp-date { font-size: 10px; }
+    .rbs-exp-company { font-size: 13px; gap: 8px; }
+    .rbs-exp-logo { height: 22px; }
     .rbs-exp-list li { font-size: 11px; }
     .rbs-project-desc { font-size: 11px; }
     .rbs-photo-wrap { width: 120px; height: 120px; }
@@ -762,21 +832,6 @@ const skillsWithIcons = [
   { name: "PHP", icon: <FaPhp /> },
   { name: "Agile / SDLC", icon: <VscTerminalBash /> },
 ];
-
-const experience = {
-  title: "Software Trainee",
-  company: "LA Esfera Multiservices LLP",
-  date: "Dec 2025 – Mar 2026",
-  points: [
-    "Designed and implemented workflow automation solutions using AutomationEdge (Process Studio)",
-    "Developed automation scripts using Java Selenium for testing web-based applications",
-    "Contributed to AI products — Voice Transcription & Speech-to-Text systems using OLLAMA models",
-    "Built Python backend services for transcription processing and REST APIs",
-    "Developed responsive frontend components using React.js",
-    "Managed and queried relational data using PostgreSQL",
-    "Collaborated in an agile team to design, test, and deploy scalable applications",
-  ],
-};
 
 const projects = [
   {
@@ -810,10 +865,10 @@ const certifications = [
 ];
 
 const education = [
-  { degree: "MCA", univ: "University of Mumbai", year: "2024–2026", score: "CGPI 8.74 · Pursuing" },
+  { degree: "MCA", univ: "University of Mumbai", year: "2024–2026", score: "CGPI 8.74" },
   { degree: "B.Sc. IT", univ: "University of Mumbai", year: "2021–2024", score: "CGPI 8.03" },
   { degree: "HSC (12th)", univ: "Maharashtra State Board", year: "2019–2021", score: "73.5%" },
-  { degree: "SSC (10th)", univ: "ICSE Board", year: "2019", score: "72%" },
+  { degree: "ICSE (10th Board)", univ: "ICSE Board", year: "2019", score: "72%" },
 ];
 
 const navItems = [
@@ -830,6 +885,46 @@ function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
+function ExperienceCard({ exp }) {
+  return (
+    <article className="rbs-exp-card">
+      <div className="rbs-exp-header">
+        <div className="rbs-exp-header-main">
+          <div className="rbs-exp-company">
+            {exp.logo && (
+              <img
+                src={exp.logo}
+                alt={`${exp.company} logo`}
+                className={`rbs-exp-logo${exp.logoVariant === "light" ? " rbs-exp-logo--light" : ""}`}
+              />
+            )}
+            <span>{exp.company}</span>
+          </div>
+          <div className="rbs-exp-title">{exp.title}</div>
+        </div>
+        <div className="rbs-exp-date">{exp.date}</div>
+      </div>
+      <ul className="rbs-exp-list">
+        {exp.points.map((point, i) => (
+          <li key={i}>{point}</li>
+        ))}
+      </ul>
+      {exp.certificate && (
+        <div style={{ marginTop: "1.5rem" }}>
+          <button
+            type="button"
+            className="rbs-btn"
+            onClick={() => window.open(exp.certificate.url, "_blank", "noopener,noreferrer")}
+            style={{ fontSize: "10px", padding: "0.4rem 1rem" }}
+          >
+            {exp.certificate.label}
+          </button>
+        </div>
+      )}
+    </article>
+  );
+}
+
 // ========== MAIN COMPONENT ==========
 export default function RajSinghPortfolio() {
   const styleRef = useRef(null);
@@ -840,16 +935,23 @@ export default function RajSinghPortfolio() {
   const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
-    if (!document.getElementById("rbs-portfolio-styles")) {
-      const tag = document.createElement("style");
+    let tag = document.getElementById("rbs-portfolio-styles");
+    if (!tag) {
+      tag = document.createElement("style");
       tag.id = "rbs-portfolio-styles";
-      tag.textContent = styles;
       document.head.appendChild(tag);
-      styleRef.current = tag;
     }
+    if (tag.textContent !== styles) {
+      tag.textContent = styles;
+    }
+    styleRef.current = tag;
+  });
+
+  useEffect(() => {
     return () => {
       if (styleRef.current) {
         styleRef.current.remove();
+        styleRef.current = null;
       }
     };
   }, []);
@@ -973,7 +1075,6 @@ export default function RajSinghPortfolio() {
         <div className="rbs-hero">
           <div className="rbs-hero-inner">
             <div className="rbs-hero-text">
-              <div className="rbs-hero-tag">Available for opportunities</div>
               <h1>
                 <span className="rbs-name-font">
                   Raj Brijesh<br />
@@ -984,7 +1085,7 @@ export default function RajSinghPortfolio() {
                 Full-Stack Developer &amp; Software Trainee — building scalable web
                 applications with the MERN stack, workflow automation, and
                 AI-powered systems.<br />
-                Based in Kandivali, Mumbai · MCA (Pursuing)
+                Based in Kandivali, Mumbai · Vibe Copilot
               </p>
               <div className="rbs-hero-links">
                 <a
@@ -1025,19 +1126,13 @@ export default function RajSinghPortfolio() {
         {/* ABOUT ME */}
         <section id="about" className="rbs-section">
           <div className="rbs-section-label">About me</div>
-          <div style={{ maxWidth: "800px", fontSize: "14px", lineHeight: "1.8", color: "rgba(232,230,224,0.7)" }}>
+          <div style={{ maxWidth: "800px", fontSize: "14px", lineHeight: "1.8", color: "rgba(232,230,224,0.7)", textAlign: "justify" }}>
             <p>
-              I'm a passionate Full-Stack Developer and MCA student at the University of Mumbai,
-              driven by a love for building clean, efficient, and user‑centric digital experiences.
-              My journey began with a curiosity for how things work under the hood — now I craft
-              scalable web apps using the MERN stack, experiment with AI automation, and constantly
-              explore new technologies.
-            </p>
-            <p style={{ marginTop: "1rem" }}>
-              I'm actively seeking <strong>Full‑Stack Developer / Software Engineer</strong> roles
-              where I can contribute to impactful projects, collaborate with agile teams, and
-              continue growing as an engineer. When I'm not coding, you'll find me contributing to
-              open source or learning about blockchain and AI.
+              I'm a passionate <strong>Full Stack Developer</strong> and MCA graduate from the University of Mumbai,
+              focused on building scalable, efficient, and user-centric applications. Currently working at{" "}
+              <strong>Vibe Copilot</strong>, developing enterprise solutions like Konstruct and Real Estate Tracker.
+              My technical expertise includes React.js, Next.js, Node.js, Python, Django, Java, MongoDB, and SQL.
+              I'm passionate about enterprise software, AI automation, problem-solving, and exploring emerging technologies.
             </p>
           </div>
         </section>
@@ -1046,41 +1141,43 @@ export default function RajSinghPortfolio() {
         <section id="skills" className="rbs-section">
           <div className="rbs-section-label">Technical skills</div>
           <div className="rbs-skills-grid">
-            {skillsWithIcons.map((skill) => (
-              <div key={skill.name} className="rbs-skill-pill">
-                <span className="rbs-skill-icon">{skill.icon}</span>
-                {skill.name}
-              </div>
-            ))}
+            {skillsWithIcons.map((skill) => {
+              const resourceUrl = getSkillResourceUrl(skill.name);
+              const content = (
+                <>
+                  <span className="rbs-skill-icon" aria-hidden="true">{skill.icon}</span>
+                  <span>{skill.name}</span>
+                </>
+              );
+
+              return resourceUrl ? (
+                <a
+                  key={skill.name}
+                  href={resourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rbs-skill-pill"
+                  aria-label={`${skill.name} — open GeeksforGeeks guide in a new tab`}
+                  title={`Learn ${skill.name} on GeeksforGeeks`}
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={skill.name} className="rbs-skill-pill">
+                  {content}
+                </div>
+              );
+            })}
           </div>
         </section>
 
         {/* EXPERIENCE */}
         <section id="exp" className="rbs-section">
           <div className="rbs-section-label">Work experience</div>
-          <div className="rbs-exp-card">
-            <div className="rbs-exp-header">
-              <div>
-                <div className="rbs-exp-title">{experience.title}</div>
-                <div className="rbs-exp-company">{experience.company}</div>
-              </div>
-              <div className="rbs-exp-date">{experience.date}</div>
-            </div>
-            <ul className="rbs-exp-list">
-              {experience.points.map((point, i) => (
-                <li key={i}>{point}</li>
-              ))}
-            </ul>
-            {/* Certificate button added inside experience card */}
-            <div style={{ marginTop: "1.5rem" }}>
-              <button
-                className="rbs-btn"
-                onClick={() => window.open(automationEdgeCert, '_blank')}
-                style={{ fontSize: "10px", padding: "0.4rem 1rem" }}
-              >
-                📜 View Automation Edge Foundation Certificate ↗
-              </button>
-            </div>
+          <div className="rbs-exp-cards">
+            {experiences.map((exp) => (
+              <ExperienceCard key={exp.id} exp={exp} />
+            ))}
           </div>
         </section>
 
