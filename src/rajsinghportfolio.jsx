@@ -1453,11 +1453,7 @@ export default function RajSinghPortfolio() {
           <div className="rbs-section-label">About me</div>
           <div style={{ maxWidth: "800px", fontSize: "14px", lineHeight: "1.8", color: "rgba(232,230,224,0.7)", textAlign: "justify" }}>
             <p>
-              I'm a passionate <strong>Full Stack Developer</strong> and MCA graduate from the University of Mumbai,
-              focused on building scalable, efficient, and user-centric applications. Currently working at{" "}
-              <strong>Vibe Copilot</strong>, developing enterprise solutions like Konstruct and Real Estate Tracker.
-              My technical expertise includes React.js, Next.js, Node.js, Python, Django, Java, MongoDB, and SQL.
-              I'm passionate about enterprise software, AI automation, problem-solving, and exploring emerging technologies.
+              A graduate from the University of Mumbai, I am a <strong>Full Stack Developer</strong> who specialises in creating scalable and user focussed systems. In my career so far, I have been part of <strong>Vibe Copilot</strong> and helped develop enterprise tools such as Konstruct and Real Estate Tracker. My skills include; React.js, Next.js, Node.js, Python, Django, Java, MongoDB and SQL. I am highly interested in enterprise and AI driven automation. I love solving problems, as well as investigating new technology.
             </p>
           </div>
         </section>
