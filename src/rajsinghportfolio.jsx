@@ -8,6 +8,10 @@ import blockchainCertImage from "./image.png";
 import javaCertImage from "./java_certificate.jpg";
 import aiCertImage from "./ai.png";
 
+// Project preview images
+import quickpickImage from "./quickpick.png";
+import eathubImage from "./eathub-preview.png";
+
 // Tech icons (react-icons)
 import { FaJava, FaPython, FaGitAlt, FaPhp, FaInstagram, FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import {
@@ -1162,7 +1166,7 @@ const projects = [
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "REST API"],
     github: "https://github.com/rajsingh18/QUICKPICK1",
     live: "https://quick-pick-h7ap.vercel.app/",
-    image: "/quickpick.png",
+    image: quickpickImage,
   },
   {
     num: "// 02",
@@ -1172,7 +1176,7 @@ const projects = [
     tags: ["HTML", "CSS", "JavaScript", "PHP", "Netlify"],
     github: "https://github.com/rajsingh18/eathub",
     live: "https://grand-unicorn-6563c9.netlify.app/",
-    image: "/eathub-preview.png",
+    image: eathubImage,
   },
 ];
 
@@ -1255,6 +1259,7 @@ export default function RajSinghPortfolio() {
   const [isSending, setIsSending] = useState(false);
 
   useEffect(() => {
+    document.title = "Raj Singh Portfolio";
     let tag = document.getElementById("rbs-portfolio-styles");
     if (!tag) {
       tag = document.createElement("style");
