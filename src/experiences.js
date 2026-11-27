@@ -12,13 +12,13 @@ export const experiences = [
     company: "Vibe Copilot",
     logo: vibeCopilotLogo,
     logoVariant: "dark",
-    date: "July 2026 – Present",
+    date: "July 2026 – November 2026",
     points: [
-      "Developing enterprise SaaS platforms including Konstruct using React.js, JavaScript, Python, and Django REST Framework with multi-tenant architecture, RBAC, and Maker/Checker/Manager/Admin approval workflows.",
-      "Building and enhancing modules across Safety Management, Permit to Work, Quality Control, Non-Conformance Reports (NCR), Project Management, and Scheduling.",
-      "Designing interactive dashboards with charts, drill-down analytics, and real-time project-level insights.",
-      "Developing Konstruct Real Estate Tracker with document management for PDF, Word, Excel, and Microsoft Project (.mpp) files to convert uploaded project schedules into structured tasks and subtasks.",
-      "Optimizing REST APIs, database queries, pagination, and frontend loading performance for large enterprise datasets while delivering responsive UIs.",
+      "Developed enterprise SaaS platforms, including Konstruct, using React.js, JavaScript, Python, and Django REST Framework, implementing multi-tenant architecture, RBAC, and Maker/Checker/Manager/Admin approval workflows.",
+      "Built and enhanced modules across Safety Management, Permit to Work, Quality Control, Non-Conformance Reports (NCR), Project Management, and Scheduling.",
+      "Designed interactive dashboards featuring charts, drill-down analytics, and real-time project-level insights.",
+      "Developed Konstruct Real Estate Tracker with document management capabilities for PDF, Word, Excel, and Microsoft Project (.mpp) files, converting uploaded project schedules into structured tasks and subtasks.",
+      "Optimized REST APIs, database queries, pagination, and frontend loading performance for large enterprise datasets while delivering responsive user interfaces.",
     ],
   },
   {
@@ -38,7 +38,7 @@ export const experiences = [
       "Collaborated in an agile team to design, test, and deploy scalable applications",
     ],
     certificate: {
-      label: "📜 View Automation Edge Foundation Certificate ↗",
+      label: "View Automation Edge Foundation Certificate",
       url: automationEdgeCert,
     },
   },

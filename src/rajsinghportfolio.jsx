@@ -9,7 +9,7 @@ import javaCertImage from "./java_certificate.jpg";
 import aiCertImage from "./ai.png";
 
 // Tech icons (react-icons)
-import { FaJava, FaPython, FaGitAlt, FaPhp } from "react-icons/fa";
+import { FaJava, FaPython, FaGitAlt, FaPhp, FaInstagram, FaGithub, FaLinkedin, FaDownload } from "react-icons/fa";
 import {
   SiReact,
   SiNodedotjs,
@@ -33,12 +33,20 @@ const styles = `
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+  }
+
   .rbs-portfolio {
     font-family: 'DM Mono', monospace;
     background: #0a0a0f;
     color: #e8e6e0;
     min-height: 100vh;
     overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
   }
 
   .rbs-grid-bg {
@@ -84,7 +92,8 @@ const styles = `
     justify-content: center;
   }
 
-  .rbs-nav-links a {
+  .rbs-nav-links a,
+  .rbs-nav-links button {
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -95,9 +104,11 @@ const styles = `
     background: none;
     border: none;
     font-family: 'DM Mono', monospace;
+    padding: 0;
   }
 
-  .rbs-nav-links a:hover { color: #63f0b4; }
+  .rbs-nav-links a:hover,
+  .rbs-nav-links button:hover { color: #63f0b4; }
 
   .rbs-hero {
     padding: 7rem 3rem 5rem;
@@ -220,8 +231,21 @@ const styles = `
 
   .rbs-skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .rbs-skill-pill:last-child:nth-child(5n + 1) {
+    grid-column: 3;
+  }
+
+  @media (min-width: 769px) and (max-width: 880px) {
+    .rbs-skills-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .rbs-skill-pill:last-child:nth-child(5n + 1) {
+      grid-column: auto;
+    }
   }
 
   .rbs-skill-pill {
@@ -229,7 +253,7 @@ const styles = `
     align-items: center;
     gap: 8px;
     border: 1px solid rgba(99,240,180,0.15);
-    padding: 0.6rem 1rem;
+    padding: 0.6rem 0.8rem;
     font-size: 12px;
     letter-spacing: 0.04em;
     color: rgba(232,230,224,0.7);
@@ -237,6 +261,13 @@ const styles = `
     transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     font-family: 'DM Mono', monospace;
     text-decoration: none;
+    min-width: 0;
+  }
+
+  .rbs-skill-pill span:not(.rbs-skill-icon) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   a.rbs-skill-pill {
@@ -379,6 +410,13 @@ const styles = `
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.5rem;
+  }
+
+  .rbs-project-card:last-child:nth-child(2n + 1) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 500px;
   }
 
   .rbs-project-card {
@@ -546,17 +584,17 @@ const styles = `
   }
 
   .rbs-modal {
-    max-width: 95vw;
-    max-height: 90vh;
+    max-width: min(92vw, 680px);
+    max-height: 88vh;
     background: #0f0f15;
     border: 1px solid rgba(99,240,180,0.3);
     border-radius: 12px;
-    padding: 1rem;
+    padding: 1.25rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
     box-shadow: 0 20px 35px rgba(0,0,0,0.5);
-    overflow: hidden;
+    overflow-y: auto;
   }
 
   .rbs-modal-header {
@@ -598,15 +636,21 @@ const styles = `
 
   .rbs-modal-buttons {
     display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
     gap: 0.8rem;
-    justify-content: flex-end;
     flex-wrap: wrap;
   }
 
   .rbs-edu-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  .rbs-edu-card:last-child:nth-child(3n + 1) {
+    grid-column: 2;
   }
 
   .rbs-edu-card {
@@ -703,18 +747,54 @@ const styles = `
 
   .rbs-footer {
     text-align: center;
-    padding: 3rem;
+    padding: 3rem 1.5rem;
     border-top: 1px solid rgba(99,240,180,0.08);
     font-size: 11px;
     letter-spacing: 0.1em;
     color: rgba(232,230,224,0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .rbs-footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .rbs-footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(99,240,180,0.2);
+    background: rgba(99,240,180,0.03);
+    color: rgba(232,230,224,0.6);
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .rbs-footer-social-link:hover,
+  .rbs-footer-social-link:focus-visible {
+    color: #63f0b4;
+    border-color: rgba(99,240,180,0.6);
+    background: rgba(99,240,180,0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 0 12px rgba(99,240,180,0.2);
+    outline: none;
   }
 
   .rbs-footer span { color: rgba(99,240,180,0.4); }
 
   .rbs-hero-inner {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 3rem;
     flex-wrap: wrap;
@@ -727,7 +807,7 @@ const styles = `
     position: relative;
     width: 160px;
     height: 160px;
-    margin: 0 auto;
+    margin-top: 8px;
   }
 
   .rbs-photo-wrap::before {
@@ -766,50 +846,290 @@ const styles = `
   }
 
   @media (max-width: 768px) {
-    .rbs-nav { padding: 1rem 1.5rem; flex-direction: column; text-align: center; }
-    .rbs-nav-links { gap: 1rem; justify-content: center; }
-    .rbs-nav-links a { font-size: 10px; }
-    .rbs-hero { padding: 4rem 1.5rem 3rem; }
-    .rbs-section { padding: 3rem 1.5rem; }
-    .rbs-hero-inner { flex-direction: column-reverse; text-align: center; }
-    .rbs-hero-sub { margin-left: auto; margin-right: auto; }
-    .rbs-hero-links { justify-content: center; }
-    .rbs-photo-wrap { width: 140px; height: 140px; margin-bottom: 1rem; }
-    .rbs-projects-grid { grid-template-columns: 1fr; }
-    .rbs-edu-grid { grid-template-columns: 1fr; }
-    .rbs-skills-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .rbs-nav {
+      padding: 1rem 1.25rem;
+      flex-direction: column;
+      text-align: center;
+      gap: 0.75rem;
+    }
+    .rbs-nav-links {
+      gap: 0.8rem 1.2rem;
+      justify-content: center;
+    }
+    .rbs-nav-links a,
+    .rbs-nav-links button {
+      font-size: 10px;
+    }
+
+    .rbs-hero {
+      padding: 3.5rem 1.25rem 2.5rem;
+    }
+    .rbs-hero-inner {
+      flex-direction: column-reverse;
+      text-align: center;
+      align-items: center;
+      gap: 1.75rem;
+    }
+    .rbs-hero-text {
+      width: 100%;
+    }
+    .rbs-hero h1 {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      word-break: break-word;
+    }
+    .rbs-hero-sub {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .rbs-hero-links {
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .rbs-photo-wrap {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto;
+    }
+
+    .rbs-section {
+      padding: 2.75rem 1.25rem;
+    }
+    .rbs-section-label {
+      margin-bottom: 1.75rem;
+    }
+
+    .rbs-projects-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .rbs-edu-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+    .rbs-edu-card:last-child:nth-child(3n + 1) {
+      grid-column: auto;
+    }
+
+    .rbs-skills-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .rbs-skill-pill:last-child:nth-child(5n + 1) {
+      grid-column: auto;
+    }
+    .rbs-skill-pill:last-child:nth-child(3n + 1) {
+      grid-column: 2;
+    }
+
+    .rbs-exp-card {
+      padding: 1.5rem;
+    }
+    .rbs-exp-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .rbs-exp-date {
+      align-self: flex-start;
+    }
   }
 
-  @media (max-width: 640px) {
-    .rbs-nav-links { gap: 0.8rem; }
-    .rbs-nav-links a { font-size: 9px; }
-    .rbs-hero h1 { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
-    .rbs-hero-tag { font-size: 10px; }
-    .rbs-hero-sub { font-size: 12px; }
-    .rbs-btn { padding: 0.5rem 1rem; font-size: 10px; }
-    .rbs-section-label { font-size: 9px; margin-bottom: 1.5rem; }
-    .rbs-exp-card { padding: 1.25rem; }
-    .rbs-exp-title { font-size: 16px; }
-    .rbs-project-card { padding: 1.25rem; }
-    .rbs-cert-item { padding: 0.7rem 1rem; }
-    .rbs-cert-name { font-size: 12px; }
-    .rbs-modal { padding: 0.75rem; }
-    .rbs-modal-buttons button { padding: 0.4rem 0.8rem; font-size: 9px; }
+  @media (max-width: 540px) {
+    .rbs-nav {
+      padding: 0.75rem 1rem;
+      gap: 0.5rem;
+    }
+    .rbs-nav-links {
+      gap: 0.6rem 0.8rem;
+    }
+    .rbs-nav-links a,
+    .rbs-nav-links button {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+
+    .rbs-hero {
+      padding: 2.5rem 1rem 2rem;
+    }
+    .rbs-hero h1 {
+      font-size: clamp(1.85rem, 8.5vw, 2.5rem);
+      line-height: 1.1;
+    }
+    .rbs-hero-tag {
+      font-size: 10px;
+      margin-bottom: 1rem;
+    }
+    .rbs-hero-sub {
+      font-size: 12px;
+      line-height: 1.7;
+      margin-top: 1rem;
+      margin-bottom: 1.75rem;
+    }
+    .rbs-hero-links {
+      gap: 0.5rem;
+    }
+    .rbs-photo-wrap {
+      width: 125px;
+      height: 125px;
+    }
+
+    .rbs-section {
+      padding: 2.25rem 1rem;
+    }
+    .rbs-section-label {
+      font-size: 9px;
+      margin-bottom: 1.25rem;
+    }
+
+    .rbs-btn {
+      padding: 0.5rem 0.9rem;
+      font-size: 10px;
+    }
+
+    .rbs-skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .rbs-skill-pill:last-child:nth-child(3n + 1) {
+      grid-column: auto;
+    }
+    .rbs-skill-pill {
+      font-size: 10.5px;
+      padding: 0.45rem 0.6rem;
+      gap: 6px;
+    }
+    .rbs-skill-icon {
+      font-size: 15px;
+    }
+
+    .rbs-exp-card {
+      padding: 1.25rem 1rem;
+    }
+    .rbs-exp-title {
+      font-size: 16px;
+    }
+    .rbs-exp-company {
+      font-size: 13px;
+    }
+    .rbs-exp-logo {
+      height: 22px;
+    }
+    .rbs-exp-date {
+      font-size: 10px;
+      padding: 2px 8px;
+    }
+    .rbs-exp-list li {
+      font-size: 11px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .rbs-project-card {
+      padding: 1.25rem 1rem;
+    }
+    .rbs-project-thumb {
+      height: 130px;
+    }
+    .rbs-project-desc {
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .rbs-edu-grid {
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .rbs-edu-card {
+      padding: 1rem 1.15rem;
+    }
+    .rbs-edu-degree {
+      font-size: 14px;
+    }
+
+    .rbs-cert-item {
+      padding: 0.75rem 0.9rem;
+      gap: 0.75rem;
+    }
+    .rbs-cert-name {
+      font-size: 12px;
+    }
+    .rbs-cert-org {
+      font-size: 10px;
+    }
+    .rbs-cert-icon {
+      width: 28px;
+      height: 28px;
+      font-size: 10px;
+    }
+
+    .rbs-modal {
+      padding: 0.85rem;
+      max-width: 95vw;
+      border-radius: 8px;
+    }
+    .rbs-modal-title {
+      font-size: 13px;
+    }
+    .rbs-modal-buttons button {
+      padding: 0.45rem 0.75rem;
+      font-size: 9.5px;
+    }
+
+    .rbs-contact-form {
+      gap: 1rem;
+    }
+    .rbs-contact-form .rbs-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .rbs-footer {
+      padding: 2.25rem 1rem;
+      font-size: 10px;
+      gap: 1rem;
+    }
+    .rbs-footer-social-link {
+      width: 34px;
+      height: 34px;
+      font-size: 14px;
+    }
   }
 
-  @media (max-width: 480px) {
-    .rbs-nav { padding: 0.75rem 1rem; }
-    .rbs-hero { padding: 2rem 1rem; }
-    .rbs-section { padding: 2rem 1rem; }
-    .rbs-skills-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
-    .rbs-skill-pill { font-size: 10px; padding: 0.4rem 0.6rem; }
-    .rbs-exp-date { font-size: 10px; }
-    .rbs-exp-company { font-size: 13px; gap: 8px; }
-    .rbs-exp-logo { height: 22px; }
-    .rbs-exp-list li { font-size: 11px; }
-    .rbs-project-desc { font-size: 11px; }
-    .rbs-photo-wrap { width: 120px; height: 120px; }
-    .rbs-modal .rbs-btn { font-size: 9px; padding: 0.4rem 0.8rem; }
+  @media (max-width: 380px) {
+    .rbs-hero-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: 100%;
+      gap: 0.4rem;
+    }
+    .rbs-hero-links .rbs-btn {
+      justify-content: center;
+      width: 100%;
+      padding: 0.45rem 0.3rem;
+      font-size: 9px;
+    }
+    .rbs-skills-grid {
+      gap: 6px;
+    }
+    .rbs-skill-pill {
+      font-size: 9.5px;
+      padding: 0.4rem 0.45rem;
+    }
+    .rbs-skill-icon {
+      font-size: 13px;
+    }
+    .rbs-exp-card {
+      padding: 1rem 0.75rem;
+    }
+  }
+
+  @media (max-width: 320px) {
+    .rbs-skills-grid {
+      grid-template-columns: 1fr;
+    }
   }
 `;
 
@@ -1016,7 +1336,7 @@ export default function RajSinghPortfolio() {
 
   // ========== UPDATED: Resume PDF now opens in a new tab ==========
  const handleDownloadResume = () => {
-  window.open(process.env.PUBLIC_URL + "/RAJ_BRIJESH_SINGH_Resume_2026.pdf", "_blank");
+  window.open(process.env.PUBLIC_URL + "/RAJ_BRIJESH_SINGH_updated_2026.pdf", "_blank");
 };
 
   const handleContactSubmit = async (e) => {
@@ -1102,7 +1422,7 @@ export default function RajSinghPortfolio() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  LinkedIn ↗
+                  LinkedIn
                 </a>
                 <a
                   className="rbs-btn"
@@ -1110,10 +1430,10 @@ export default function RajSinghPortfolio() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  GitHub ↗
+                  GitHub
                 </a>
                 <button className="rbs-btn" onClick={handleDownloadResume}>
-                  Resume PDF ↗
+                  Resume
                 </button>
               </div>
             </div>
@@ -1286,7 +1606,41 @@ export default function RajSinghPortfolio() {
 
         {/* FOOTER */}
         <footer className="rbs-footer">
-          © 2026 &nbsp;·&nbsp; <span>Raj Brijesh Singh</span> &nbsp;·&nbsp; Mumbai, India
+          <div className="rbs-footer-socials">
+            <a
+              href="https://www.instagram.com/_rajsingh18_/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rbs-footer-social-link"
+              aria-label="Instagram profile"
+              title="Instagram"
+            >
+              <FaInstagram />
+            </a>
+            <a
+              href="https://github.com/rajsingh18"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rbs-footer-social-link"
+              aria-label="GitHub profile"
+              title="GitHub"
+            >
+              <FaGithub />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/raj-singh-603449223/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rbs-footer-social-link"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <FaLinkedin />
+            </a>
+          </div>
+          <div>
+            © 2026 &nbsp;·&nbsp; <span>Raj Brijesh Singh</span> &nbsp;·&nbsp; Mumbai, India
+          </div>
         </footer>
       </div>
 
@@ -1300,8 +1654,12 @@ export default function RajSinghPortfolio() {
             </div>
             <img src={selectedCert.image} alt={selectedCert.name} className="rbs-modal-image" />
             <div className="rbs-modal-buttons">
-              <button className="rbs-btn" onClick={downloadAsPDF}>Download as PDF</button>
-              <button className="rbs-btn" onClick={downloadAsWord}>Download as Word</button>
+              <button className="rbs-btn" onClick={downloadAsPDF}>
+                <FaDownload /> PDF
+              </button>
+              <button className="rbs-btn" onClick={downloadAsWord}>
+                <FaDownload /> Word
+              </button>
             </div>
           </div>
         </div>
